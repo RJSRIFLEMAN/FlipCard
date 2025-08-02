@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flipcard Learning</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-red-500 via-orange-400 to-yellow-300 min-h-screen flex flex-col items-center justify-center p-4">
+
+  <!-- Drawer Toggle -->
+  <div class="fixed top-4 right-4">
+    <button onclick="toggleDrawer()" class="bg-white text-red-600 rounded-full px-4 py-2 shadow-lg font-semibold">☰ Menu</button>
+  </div>
+
+  <!-- Drawer -->
+  <div id="drawer" class="drawer">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-bold">Pengaturan Soal</h2>
+      <button onclick="toggleDrawer()" class="text-red-500 text-xl font-bold">✖</button>
+    </div>
+    <input id="questionInput" type="text" placeholder="Masukkan Soal" class="w-full p-2 mb-2 border rounded">
+    <input id="answerInput" type="text" placeholder="Masukkan Jawaban" class="w-full p-2 mb-2 border rounded">
+    <input id="timerInput" type="number" step="0.01" placeholder="Durasi (menit)" class="w-full p-2 mb-4 border rounded">
+    <button onclick="addQA()" class="bg-yellow-400 text-white w-full py-2 rounded-full font-semibold mb-2">Tambah Soal</button>
+    <button onclick="resetAll()" class="bg-red-500 text-white w-full py-2 rounded-full font-semibold">Reset Semua</button>
+  </div>
+
+  <!-- Timer -->
+  <div class="text-white text-3xl font-mono mb-6" id="timerDisplay">00:00</div>
+
+  <!-- Flipcard -->
+  <div class="flip-container" onclick="flipCard()">
+    <div id="flipCard" class="flip-card rounded-2xl overflow-hidden">
+      <div class="flip-card-inner">
+        <div id="frontCard" class="flip-card-front">
+          Soal Akan Ditampilkan Disini
+        </div>
+        <div id="backCard" class="flip-card-back">
+          Jawaban Akan Ditampilkan Disini
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex gap-6 mt-10">
+    <button onclick="prevCard()" class="bg-white text-red-600 px-6 py-2 rounded-full shadow-md">← Sebelumnya</button>
+    <button onclick="nextCard()" class="bg-white text-red-600 px-6 py-2 rounded-full shadow-md">Berikutnya →</button>
+  </div>
+
+  <!-- Timer Controls -->
+  <div class="mt-6 flex gap-4">
+    <button onclick="startTimer()" class="bg-white text-yellow-500 px-4 py-2 rounded-full shadow">Mulai Timer</button>
+    <button onclick="pauseTimer()" class="bg-white text-blue-500 px-4 py-2 rounded-full shadow">Pause</button>
+    <button onclick="stopTimer()" class="bg-white text-red-600 px-4 py-2 rounded-full shadow">Stop</button>
+  </div>
+
+  <!-- Popup -->
+  <div id="popup" class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
+    <div class="popup">
+      <p>Waktu Habis!</p>
+      <button onclick="closePopup()" class="mt-4 bg-red-500 text-white px-4 py-2 rounded-full">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="flipSound" src="./sounds/flip.mp3"></audio>
+  <audio id="endSound" src="./sounds/end.mp3"></audio>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
